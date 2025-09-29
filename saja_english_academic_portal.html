@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Dr. Saja's Academic Portal | PUA Dental 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #ffeef2 0%, #ffc1cc 20%, #ff69b4 60%, #ff1493 100%);
+  color: #2d1b3d;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  flex: 1;
+}
+
+/* Header Section */
+.header-section {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(255, 105, 180, 0.25);
+  border: 2px solid rgba(255, 192, 203, 0.3);
+}
+
+.session-info {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+}
+
+.main-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #ff1493, #ff69b4, #ffc1cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #8b2c51;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Welcome Card */
+.welcome-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 24px rgba(255, 105, 180, 0.2);
+  border: 1px solid rgba(255, 192, 203, 0.4);
+}
+
+.welcome-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ff1493;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.welcome-text {
+  color: #8b2c51;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 16px 12px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(255, 105, 180, 0.15);
+  border: 1px solid rgba(255, 192, 203, 0.3);
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff1493, #ff69b4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #8b2c51;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Days Navigation */
+.days-nav {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 24px rgba(255, 105, 180, 0.2);
+}
+
+.day-tab {
+  padding: 10px 4px;
+  background: rgba(255, 240, 250, 0.7);
+  border: 1px solid rgba(255, 192, 203, 0.4);
+  border-radius: 10px;
+  font-size: 0.75rem;
+  color: #8b2c51;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.day-tab.active {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  border-color: #ff1493;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 20, 147, 0.4);
+}
+
+.day-tab:hover:not(.active) {
+  background: rgba(255, 192, 203, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Course Schedule */
+.schedule-wrapper {
+  margin-bottom: 30px;
+}
+
+.day-schedule {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(255, 105, 180, 0.2);
+  border: 1px solid rgba(255, 192, 203, 0.3);
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.day-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ff1493;
+  margin-bottom: 16px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.course-item {
+  background: linear-gradient(135deg, rgba(255, 240, 250, 0.8), rgba(255, 228, 235, 0.8));
+  border-radius: 12px;
+  padding: 16px 14px;
+  margin-bottom: 12px;
+  border-left: 4px solid #ff69b4;
+  box-shadow: 0 3px 12px rgba(255, 105, 180, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 192, 203, 0.2);
+}
+
+.course-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.2);
+  border-left-color: #ff1493;
+}
+
+.course-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-time {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(255, 20, 147, 0.2);
+}
+
+.course-code {
+  background: rgba(255, 105, 180, 0.15);
+  color: #8b2c51;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.course-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #5d1a3d;
+  margin-bottom: 8px;
+}
+
+.course-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.course-type, .course-room, .course-credits {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.course-type {
+  background: rgba(255, 182, 193, 0.3);
+  color: #8b2c51;
+}
+
+.course-room {
+  background: rgba(173, 216, 230, 0.3);
+  color: #2c5f8b;
+}
+
+.course-credits {
+  background: rgba(144, 238, 144, 0.3);
+  color: #2d5016;
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.instructors {
+  margin-top: 8px;
+}
+
+.instructors-label {
+  font-size: 0.7rem;
+  color: #8b2c51;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.instructor-list {
+  font-size: 0.75rem;
+  color: #666;
+  line-height: 1.3;
+}
+
+.no-classes {
+  text-align: center;
+  color: #ff69b4;
+  font-size: 1.1rem;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, rgba(255, 240, 250, 0.6), rgba(255, 228, 235, 0.6));
+  border-radius: 12px;
+  border: 2px dashed #ffc1cc;
+}
+
+.day-summary {
+  text-align: center;
+  margin-top: 12px;
+  padding: 8px;
+  background: rgba(255, 182, 193, 0.2);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #8b2c51;
+  font-weight: 500;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 250, 0.95));
+  backdrop-filter: blur(15px);
+  border-top: 2px solid rgba(255, 105, 180, 0.2);
+  padding: 20px;
+  text-align: center;
+  margin-top: auto;
+  box-shadow: 0 -4px 20px rgba(255, 105, 180, 0.15);
+}
+
+.footer-content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #8b2c51;
+  margin-bottom: 6px;
+}
+
+.footer-dedication {
+  font-size: 0.9rem;
+  color: #ff1493;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.footer-meta {
+  font-size: 0.75rem;
+  color: #b8457a;
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px 12px;
+  }
+
+  .main-title {
+    font-size: 1.3rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .days-nav {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .day-tab {
+    font-size: 0.7rem;
+    padding: 8px 3px;
+  }
+
+  .course-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-title {
+    font-size: 1.2rem;
+  }
+
+  .course-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .course-time, .course-code {
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="session-info">Traditional 2025/Fall/Session 01</div>
+    <h1 class="main-title">🌸 Dr. Saja's Academic Portal</h1>
+    <p class="subtitle">Pharos University Alexandria - Faculty of Dentistry</p>
+  </div>
+
+  <!-- Welcome Card -->
+  <div class="welcome-card">
+    <h2 class="welcome-title">
+      <span>💖</span>
+      Welcome Dr. Saja!
+      <span>💖</span>
+    </h2>
+    <p class="welcome-text">
+      Your personalized academic schedule designed with care.<br>
+      Every step brings you closer to your dental excellence journey! ✨
+    </p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">18</div>
+      <div class="stat-label">Total Classes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">19</div>
+      <div class="stat-label">Total Credits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">10</div>
+      <div class="stat-label">Courses</div>
+    </div>
+  </div>
+
+  <!-- Days Navigation -->
+  <div class="days-nav">
+    <button class="day-tab" id="tab0" onclick="showDay(0)">Sun</button>
+    <button class="day-tab" id="tab1" onclick="showDay(1)">Mon</button>
+    <button class="day-tab" id="tab2" onclick="showDay(2)">Tue</button>
+    <button class="day-tab" id="tab3" onclick="showDay(3)">Wed</button>
+    <button class="day-tab" id="tab4" onclick="showDay(4)">Thu</button>
+    <button class="day-tab" id="tab5" onclick="showDay(5)">Fri</button>
+    <button class="day-tab" id="tab6" onclick="showDay(6)">Sat</button>
+  </div>
+
+  <!-- Schedule Content -->
+  <div class="schedule-wrapper">
+    <div class="day-schedule" id="day0" >
+      <div class="day-header">
+        <span>🌸</span>
+        Sunday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">9:30 AM - 10:29 AM</div>
+          <div class="course-code">HDN 2111</div>
+        </div>
+        <div class="course-title">Human Dentition 1</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room C151</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Ms. Snaa Ahmed Saad El-Din, Ms. Eman Mohamed Mahmoud +2 more</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">10:30 AM - 12:29 PM</div>
+          <div class="course-code">DBM 2111</div>
+        </div>
+        <div class="course-title">Dental Biomaterials 1</div>
+        <div class="course-details">
+          <div class="course-type">Lab</div>
+          <div class="course-room">📍 Room C533</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Dr. Rehab Mansour Ibrahiem, Ms. Rania Ahmed Hanafy</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">12:30 PM - 2:29 PM</div>
+          <div class="course-code">HDN 2111</div>
+        </div>
+        <div class="course-title">Human Dentition 1</div>
+        <div class="course-details">
+          <div class="course-type">Lab</div>
+          <div class="course-room">📍 Room C425</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Dr. Salma Mostafa Abdelreheem, Hanaa Mohamed Ali +1 more</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">2:30 PM - 4:29 PM</div>
+          <div class="course-code">UCS 01</div>
+        </div>
+        <div class="course-title">Communication Skills (1)</div>
+        <div class="course-details">
+          <div class="course-type">Practical</div>
+          <div class="course-room">📍 Room D219</div>
+          <div class="course-credits">Credits: 1.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Ms. Silvia Saaied Sobhi</div>
+        </div>
+      </div>
+      <div class="day-summary">
+        📊 Total: 4 classes scheduled
+      </div>
+    </div>
+    <div class="day-schedule" id="day1" style="display:none">
+      <div class="day-header">
+        <span>🌸</span>
+        Monday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">11:30 AM - 12:29 PM</div>
+          <div class="course-code">GPH 2111</div>
+        </div>
+        <div class="course-title">General Physiology 1</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room D121</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Dr. Gadeer Mohamed Reda, Maha Mohamed Abdelsalam +1 more</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">12:30 PM - 2:29 PM</div>
+          <div class="course-code">UEC 01</div>
+        </div>
+        <div class="course-title">Computer Skills & Programming (1)</div>
+        <div class="course-details">
+          <div class="course-type">Practical</div>
+          <div class="course-room">📍 Room D116</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Osama Ismael Mostafa, Ameera Mahmoud Salem +1 more</div>
+        </div>
+      </div>
+      <div class="day-summary">
+        📊 Total: 2 classes scheduled
+      </div>
+    </div>
+    <div class="day-schedule" id="day2" style="display:none">
+      <div class="day-header">
+        <span>🌸</span>
+        Tuesday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">8:30 AM - 10:29 AM</div>
+          <div class="course-code">GPH 2111</div>
+        </div>
+        <div class="course-title">General Physiology 1</div>
+        <div class="course-details">
+          <div class="course-type">Tutorial</div>
+          <div class="course-room">📍 Room D112</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Dr. Gadeer Mohamed Reda, Maha Mohamed Abdelsalam</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">10:30 AM - 12:29 PM</div>
+          <div class="course-code">DTM 2111</div>
+        </div>
+        <div class="course-title">Dental Terminology</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room D121</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Ms. Rania Ahmed Hanafy, Doaae Mohamed Farhat +1 more</div>
+        </div>
+      </div>
+      <div class="day-summary">
+        📊 Total: 2 classes scheduled
+      </div>
+    </div>
+    <div class="day-schedule" id="day3" style="display:none">
+      <div class="day-header">
+        <span>🌸</span>
+        Wednesday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">7:00 AM - 7:59 AM</div>
+          <div class="course-code">UEC 01</div>
+        </div>
+        <div class="course-title">Computer Skills & Programming (1)</div>
+        <div class="course-details">
+          <div class="course-type">Online Lecture</div>
+          <div class="course-room">📍 Room Online</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Mr. Maher Fays Habashy, Ms. Nehal Esam Abdelhady +1 more</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">12:30 PM - 1:29 PM</div>
+          <div class="course-code">EHR 2111</div>
+        </div>
+        <div class="course-title">Ethics & Human Rights in Dentistry</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room C615</div>
+          <div class="course-credits">Credits: 1.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Maha Ibrahim Farag</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">1:30 PM - 2:29 PM</div>
+          <div class="course-code">DBM 2111</div>
+        </div>
+        <div class="course-title">Dental Biomaterials 1</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room C615</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Dr. Rehab Mansour Ibrahiem, Ms. Rania Ahmed Hanafy +2 more</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">2:30 PM - 3:29 PM</div>
+          <div class="course-code">BCM 2111</div>
+        </div>
+        <div class="course-title">Biochemistry 1</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room C615</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Ms. Nevin Mahmoud Ahmed, Dr. Tamer Abdelaziz Abdelsalam</div>
+        </div>
+      </div>
+      <div class="day-summary">
+        📊 Total: 4 classes scheduled
+      </div>
+    </div>
+    <div class="day-schedule" id="day4" style="display:none">
+      <div class="day-header">
+        <span>🌸</span>
+        Thursday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">8:30 AM - 10:29 AM</div>
+          <div class="course-code">BCM 2111</div>
+        </div>
+        <div class="course-title">Biochemistry 1</div>
+        <div class="course-details">
+          <div class="course-type">Lab</div>
+          <div class="course-room">📍 Room G104</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Ms. Nevin Mahmoud Ahmed, Dr. Tamer Abdelaziz Abdelsalam</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">11:30 AM - 2:29 PM</div>
+          <div class="course-code">HST 2111</div>
+        </div>
+        <div class="course-title">General Histology</div>
+        <div class="course-details">
+          <div class="course-type">Lab</div>
+          <div class="course-room">📍 Room C533</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Teshreen Mohamed Hanafy Ziton</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">2:30 PM - 3:29 PM</div>
+          <div class="course-code">HST 2111</div>
+        </div>
+        <div class="course-title">General Histology</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room C151</div>
+          <div class="course-credits">Credits: 2.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Teshreen Mohamed Hanafy Ziton</div>
+        </div>
+      </div>
+      <div class="day-summary">
+        📊 Total: 3 classes scheduled
+      </div>
+    </div>
+    <div class="day-schedule" id="day5" style="display:none">
+      <div class="day-header">
+        <span>🌸</span>
+        Friday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="no-classes">
+        🎉 No classes scheduled today<br>
+        <span style="font-size: 0.9rem; margin-top: 8px; display: block;">Enjoy your day off! 💫</span>
+      </div>
+    </div>
+    <div class="day-schedule" id="day6" style="display:none">
+      <div class="day-header">
+        <span>🌸</span>
+        Saturday Schedule
+        <span>🌸</span>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">8:30 AM - 10:29 AM</div>
+          <div class="course-code">HAN 2111</div>
+        </div>
+        <div class="course-title">Human Anatomy 1</div>
+        <div class="course-details">
+          <div class="course-type">Lab</div>
+          <div class="course-room">📍 Room B320</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">12:30 PM - 1:29 PM</div>
+          <div class="course-code">HDN 2111</div>
+        </div>
+        <div class="course-title">Human Dentition 1</div>
+        <div class="course-details">
+          <div class="course-type">Online Lab</div>
+          <div class="course-room">📍 Room ONDen1</div>
+          <div class="course-credits">Credits: 0.00</div>
+        </div>
+        <div class="instructors">
+          <div class="instructors-label">Instructors</div>
+          <div class="instructor-list">Ms. Snaa Ahmed Saad El-Din, Ms. Eman Mohamed Mahmoud +4 more</div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-header">
+          <div class="course-time">2:30 PM - 3:29 PM</div>
+          <div class="course-code">HAN 2111</div>
+        </div>
+        <div class="course-title">Human Anatomy 1</div>
+        <div class="course-details">
+          <div class="course-type">Lecture</div>
+          <div class="course-room">📍 Room D121</div>
+          <div class="course-credits">Credits: 3.00</div>
+        </div>
+      </div>
+      <div class="day-summary">
+        📊 Total: 3 classes scheduled
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">Created by Meta Software</div>
+    <div class="footer-dedication">
+      Dedicated to Dr. Saja – A gift from the CEO of Meta Software 💖
+    </div>
+    <div class="footer-meta">
+      Crafted with love for academic excellence | 2025
+    </div>
+  </div>
+</footer>
+
+<script>
+let currentDay = 0;
+
+function showDay(dayIndex) {
+  if (currentDay === dayIndex) return;
+
+  // Hide current day
+  document.getElementById('day' + currentDay).style.display = 'none';
+  document.getElementById('tab' + currentDay).classList.remove('active');
+
+  // Show selected day
+  document.getElementById('day' + dayIndex).style.display = 'block';
+  document.getElementById('tab' + dayIndex).classList.add('active');
+
+  currentDay = dayIndex;
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('tab0').classList.add('active');
+
+  // Add welcome animation
+  const welcomeCard = document.querySelector('.welcome-card');
+  welcomeCard.style.opacity = '0';
+  welcomeCard.style.transform = 'translateY(-15px)';
+
+  setTimeout(() => {
+    welcomeCard.style.transition = 'all 0.6s ease';
+    welcomeCard.style.opacity = '1';
+    welcomeCard.style.transform = 'translateY(0)';
+  }, 300);
+});
+
+// Touch gestures for mobile navigation
+let startX = 0;
+let startY = 0;
+
+document.addEventListener('touchstart', function(e) {
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+});
+
+document.addEventListener('touchend', function(e) {
+  if (!startX || !startY) return;
+
+  let endX = e.changedTouches[0].clientX;
+  let endY = e.changedTouches[0].clientY;
+
+  let diffX = startX - endX;
+  let diffY = startY - endY;
+
+  if (Math.abs(diffX) > Math.abs(diffY)) {
+    if (diffX > 50 && currentDay < 6) {
+      showDay(currentDay + 1);
+    } else if (diffX < -50 && currentDay > 0) {
+      showDay(currentDay - 1);
+    }
+  }
+
+  startX = 0;
+  startY = 0;
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowLeft' && currentDay > 0) {
+    showDay(currentDay - 1);
+  } else if (e.key === 'ArrowRight' && currentDay < 6) {
+    showDay(currentDay + 1);
+  } else if (e.key >= '1' && e.key <= '7') {
+    const dayIndex = parseInt(e.key) - 1;
+    if (dayIndex >= 0 && dayIndex < 7) {
+      showDay(dayIndex);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
